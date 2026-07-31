@@ -1,0 +1,53 @@
+# docker-compose.yml
+
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: golanisda
+      POSTGRES_USER: golanisda
+      POSTGRES_PASSWORD: golanisda_secret_change_this
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U golanisda"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./golanisda_backend
+    restart: always
+    env_file:
+      - ./golanisda_backend/.env        # ← loads your .env directly
+    volumes:
+      - media_files:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn golanisda_backend.wsgi:application
+             --bind 0.0.0.0:8000
+             --workers 3
+             --timeout 120"
+
+  frontend:
+    build:
+      context: ./golanisdas
+      args:
+        VITE_API_BASE_URL: http://localhost/api/v1
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  media_files:

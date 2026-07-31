@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 8px; overflow: hidden; }
+    .header { background: #1a3c6e; color: white; padding: 24px; text-align: center; }
+    .header h1 { margin: 0; font-size: 22px; }
+    .content { padding: 30px; color: #333; }
+    .footer { background: #f0f0f0; padding: 16px; text-align: center; font-size: 12px; color: #888; }
+    .btn { display: inline-block; background: #1a3c6e; color: white; padding: 12px 28px; text-decoration: none; border-radius: 4px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✝ GolaniSDA Church</h1>
+    </div>
+    <div class="content">{% block content %}{% endblock %}</div>
+    <div class="footer">
+      GolaniSDA Seventh-day Adventist Church<br>
+      Golani, Tanzania | golanisda.org
+    </div>
+  </div>
+</body>
+</html>
